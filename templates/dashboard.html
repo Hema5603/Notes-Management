@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<div class="d-flex justify-content-between">
+<h3>Your Notes</h3>
+
+<form class="d-flex" method="get">
+<input name="search" class="form-control" placeholder="Search notes...">
+<button class="btn btn-secondary ms-2">Search</button>
+</form>
+</div>
+
+<hr>
+
+<div class="row">
+{% for n in notes %}
+<div class="col-md-4">
+<div class="card shadow note-card">
+
+{% if n[4] %}
+<img src="/static/uploads/{{n[4]}}" class="card-img-top">
+{% endif %}
+
+<div class="card-body">
+<h5>{{n[2]}}</h5>
+<p>{{n[3]|safe}}</p>
+
+<span class="badge bg-primary">{{n[5]}}</span>
+<span class="badge bg-warning text-dark">{{n[6]}}</span>
+
+<div class="mt-2 d-flex gap-2">
+<a href="/pin/{{n[0]}}" class="btn btn-sm btn-info">Pin</a>
+<a href="/edit/{{n[0]}}" class="btn btn-sm btn-success">Edit</a>
+<a href="/delete/{{n[0]}}" class="btn btn-sm btn-danger">Trash</a>
+</div>
+
+</div>
+</div>
+</div>
+{% endfor %}
+</div>
+
+{% endblock %}

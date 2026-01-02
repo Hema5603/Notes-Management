@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<h3>Create Note</h3>
+<hr>
+
+<form method="post" enctype="multipart/form-data">
+
+<input name="title" class="form-control mb-2" placeholder="Title">
+
+<textarea name="content" class="form-control mb-2" placeholder="Write note..."></textarea>
+
+<input name="category" class="form-control mb-2" placeholder="Category">
+
+<select name="priority" class="form-control mb-2">
+<option>Low</option>
+<option selected>Normal</option>
+<option>High</option>
+</select>
+
+<input type="file" name="image" class="form-control mb-2">
+
+<button class="btn btn-primary w-100">Create</button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+body{
+background:#f1f2f6;
+}
+
+.card{
+border-radius:10px;
+}
+
+.note-card{
+margin-bottom:20px;
+transition:0.3s;
+}
+
+.note-card:hover{
+transform:scale(1.02);
+}

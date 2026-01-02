@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block body %}
+<h3>Trash</h3>
+<hr>
+
+<div class="row">
+{% for n in notes %}
+<div class="col-md-4">
+<div class="card shadow">
+
+<div class="card-body">
+<h5>{{n[2]}}</h5>
+<p>{{n[3]|safe}}</p>
+
+<div class="d-flex gap-2">
+<a href="/restore/{{n[0]}}" class="btn btn-warning btn-sm">Restore</a>
+<a href="/permanent_delete/{{n[0]}}" class="btn btn-danger btn-sm">Delete</a>
+</div>
+
+</div>
+</div>
+</div>
+{% endfor %}
+</div>
+
+{% endblock %}
